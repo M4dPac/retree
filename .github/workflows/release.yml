@@ -159,7 +159,7 @@ jobs:
           cat SHA256SUMS.txt
 
       - name: Install cosign
-        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab
 
       - name: Sign checksums
         run: cosign sign-blob --yes SHA256SUMS.txt --bundle SHA256SUMS.txt.bundle
