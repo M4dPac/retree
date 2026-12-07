@@ -34,12 +34,7 @@ fn has_tree() -> bool {
 
 /// Get retree binary path (built by cargo test).
 fn retree_path() -> PathBuf {
-    let mut p = std::env::current_exe().unwrap();
-    p.pop(); // remove test binary name
-    p.pop(); // remove 'deps'
-    p.push("rt");
-    assert!(p.exists(), "rt binary not found at {:?}", p);
-    p
+    PathBuf::from(env!("CARGO_BIN_EXE_rt"))
 }
 
 /// Skip test if tree is not installed.

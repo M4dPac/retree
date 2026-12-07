@@ -9,13 +9,7 @@ pub fn retree() -> Command {
 }
 
 pub fn retree_path() -> PathBuf {
-    let mut p = std::env::current_exe().unwrap();
-    p.pop();
-    p.pop();
-    let name = format!("rt{}", std::env::consts::EXE_SUFFIX);
-    p.push(name);
-    assert!(p.exists(), "rt binary not found at {:?}", p);
-    p
+    PathBuf::from(env!("CARGO_BIN_EXE_rt"))
 }
 
 /// Standard flags to get clean, predictable text output
