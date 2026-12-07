@@ -2,7 +2,7 @@
 name = "retree"
 version = "0.7.2"
 edition = "2021"
-rust-version = "1.80"
+rust-version = "1.85"
 description = "Fast, cross-platform GNU tree compatible directory listing"
 license = "MIT"
 repository = "https://github.com/M4dPac/retree"
@@ -28,12 +28,9 @@ unicode-width = "0.2"
 glob = "0.3"
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order"] }
-quick-xml = { version = "0.41", features = ["serialize"] }
+quick-xml = { version = "0.42", features = ["serialize"] }
 thiserror = "2"
-chrono = { version = "0.4", default-features = false, features = [
-  "std",
-  "clock",
-] }
+jiff = "1.1"
 rustc-hash = "2"
 rayon = "1"
 ignore = "0.4"
@@ -42,7 +39,7 @@ ignore = "0.4"
 uzers = "0.12"
 
 [target.'cfg(windows)'.dependencies]
-windows-sys = { version = "0.61", features = [
+windows-sys = { version = "0.101.0", features = [
   "Win32_Foundation",
   "Win32_Globalization",
   "Win32_Storage_FileSystem",

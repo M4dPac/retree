@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+# Maintenance
+
+- Replace unmaintained chrono with jiff for timestamp rendering in text, JSON and XML output (RUSTSEC-2026-0543)
+- Drop chrono, iana-time-zone and windows-\* from the dependency graph; update Cargo.lock and deny.toml
+
 ## [0.7.2] - 2026-07-19
 
 ### Fixed
@@ -72,6 +77,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   ```
 
 - If running benchmarks manually, use:
+
   ```bash
   cargo bench --bench retree_perf
   cargo bench --bench retree_perf_xlarge

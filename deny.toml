@@ -17,16 +17,7 @@ unmaintained = "all"
 yanked = "deny"
 
 [licenses]
-allow = [
-  "MIT",
-  "Apache-2.0",
-  "Apache-2.0 WITH LLVM-exception",
-  "Unlicense",
-  "Unicode-3.0",
-  "BSD-3-Clause",
-  "ISC",
-  "Zlib",
-]
+allow = ["MIT", "Apache-2.0", "Unlicense", "Unicode-3.0", "Zlib"]
 confidence-threshold = 0.8
 exceptions = []
 
@@ -43,6 +34,11 @@ external-default-features = "allow"
 allow = []
 allow-workspace = false
 deny = []
+# skip = [
+#   { crate = "syn@2.0.119", reason = "dev-only: strum_macros 0.28.0 и zerocopy-derive 0.8.66 требуют syn ^2; уйдёт с их апгрейдом" },
+#   { crate = "windows-sys@0.61.2", reason = "rustix 1.1.6 и errno 0.3.15 требуют >=0.52,<0.62; уйдёт с их апгрейдом" },
+#   { crate = "windows-link@0.2.1", reason = "windows-sys 0.61.2 и jiff (tz-system) на Windows требуют 0.2.x против 0.101.x у windows-sys 0.101" },
+# ]
 skip = []
 skip-tree = []
 

@@ -47,13 +47,14 @@ impl XmlRenderer {
             if config.show_date {
                 if let Some(modified) = meta.modified {
                     // XML uses UTC for machine-readable, timezone-unambiguous timestamps.
-                    use chrono::{DateTime, Utc};
-                    let dt: DateTime<Utc> = modified.into();
-                    write!(
-                        writer,
-                        " time=\"{}\"",
-                        helpers::escape_xml(&dt.format(&config.time_fmt).to_string())
-                    )?;
+                    use jiff::Timestamp;
+                    if let Ok(dt) = Timestamp::try_from(modified) {
+                        write!(
+                            writer,
+                            " time=\"{}\"",
+                            helpers::escape_xml(&dt.strftime(&config.time_fmt).to_string())
+                        )?;
+                    }
                 }
             }
 

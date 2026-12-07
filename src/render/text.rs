@@ -201,9 +201,11 @@ impl TextRenderer {
                 if let Some(modified) = meta.modified {
                     // Text output uses local time — matches user's terminal context.
                     // Machine-readable formats (XML, JSON) use UTC instead.
-                    use chrono::{DateTime, Local};
-                    let dt: DateTime<Local> = modified.into();
-                    push_bracketed(&mut info, &dt.format(&config.time_fmt).to_string());
+                    use jiff::{tz::TimeZone, Timestamp};
+                    if let Ok(dt) = Timestamp::try_from(modified) {
+                        let dt = dt.to_zoned_datetime(TimeZone::system());
+                        push_bracketed(&mut info, &dt.strftime(&config.time_fmt).to_string());
+                    }
                 }
             }
 
