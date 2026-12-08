@@ -188,11 +188,7 @@ impl HtmlRenderer {
 
         if !config.no_report {
             writeln!(writer, "<br>")?;
-            let report = format_report(
-                i18n::current(),
-                stats.directories.saturating_sub(1),
-                stats.files,
-            );
+            let report = format_report(i18n::current(), stats.report_directories(), stats.files);
             writeln!(writer, "<p>{}</p>", helpers::escape_html(&report))?;
         }
 

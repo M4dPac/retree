@@ -135,11 +135,8 @@ impl<'a> StreamingEngine<'a> {
         // Report
         if !config.no_report {
             writeln!(writer)?;
-            let report = i18n::format_report(
-                i18n::current(),
-                stats.directories.saturating_sub(1),
-                stats.files,
-            );
+            let report =
+                i18n::format_report(i18n::current(), stats.report_directories(), stats.files);
             writeln!(writer, "{}", report)?;
         }
 

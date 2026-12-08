@@ -195,7 +195,7 @@ impl Renderer for XmlRenderer {
             writeln!(
                 writer,
                 "    <directories>{}</directories>",
-                stats.directories.saturating_sub(1)
+                stats.report_directories()
             )?;
 
             if !config.dirs_only {

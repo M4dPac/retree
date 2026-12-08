@@ -42,6 +42,24 @@ pub struct TreeStats {
     pub errors: u64,
 }
 
+impl TreeStats {
+    /// Directory count for the summary report, following GNU tree.
+    ///
+    /// GNU tree counts the traversal root itself only when at least one
+    /// entry is listed beneath it: an empty (or fully filtered-out) root
+    /// reports "0 directories", while any listed entry makes the root
+    /// count. `directories` already includes the root, and every listed
+    /// entry increments at least one of the three counters, so the root
+    /// is counted unless the sum is exactly the root itself.
+    pub fn report_directories(&self) -> u64 {
+        if self.directories + self.files + self.symlinks > 1 {
+            self.directories
+        } else {
+            0
+        }
+    }
+}
+
 /// Count an entry in the tree statistics.
 ///
 /// Increments directories/files/symlinks counters as appropriate.

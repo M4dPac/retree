@@ -217,12 +217,12 @@ impl Renderer for JsonRenderer {
             let report = if config.dirs_only {
                 serde_json::json!({
                     "type": "report",
-                    "directories": stats.directories.saturating_sub(1)
+                    "directories": stats.report_directories()
                 })
             } else {
                 serde_json::json!({
                     "type": "report",
-                    "directories": stats.directories.saturating_sub(1),
+                    "directories": stats.report_directories(),
                     "files": stats.files
                 })
             };

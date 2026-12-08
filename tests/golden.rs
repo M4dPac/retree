@@ -69,7 +69,7 @@ fn golden_text_with_report() {
     assert_eq!(lines[6], "    └── main.rs");
 
     let report = lines.last().unwrap().trim();
-    assert_eq!(report, "2 directories, 4 files");
+    assert_eq!(report, "3 directories, 4 files");
 }
 
 #[test]
@@ -221,7 +221,7 @@ fn golden_json_full_structure() {
 
     let report = &arr[1];
     assert_eq!(report["type"], "report");
-    assert_eq!(report["directories"], 2);
+    assert_eq!(report["directories"], 3);
     assert_eq!(report["files"], 4);
 }
 
@@ -307,7 +307,7 @@ fn golden_xml_structure() {
     assert!(output.contains("name=\"lib.rs\""));
     assert!(output.contains("name=\"main.rs\""));
     assert!(output.contains("<report>"));
-    assert!(output.contains("<directories>2</directories>"));
+    assert!(output.contains("<directories>3</directories>"));
     assert!(output.contains("<files>4</files>"));
 }
 
@@ -374,7 +374,7 @@ fn golden_html_report() {
     let (_tmp, root) = make_golden();
     let output = common::run_retree(&root, &["-H", "."]);
     assert!(
-        output.contains("2 directories") || output.contains("2 director"),
+        output.contains("3 directories") || output.contains("3 director"),
         "HTML should contain dir count"
     );
     assert!(
@@ -476,9 +476,9 @@ fn golden_text_report_empty() {
 fn golden_text_report_singular() {
     let tmp = tempdir().unwrap();
     let root = tmp.path().join("singular");
+    // Root + one listed file: the root itself counts, keeping the report singular.
     fs::create_dir(&root).unwrap();
-    fs::create_dir(root.join("one_dir")).unwrap();
-    fs::write(root.join("one_dir/one_file.txt"), "").unwrap();
+    fs::write(root.join("one_file.txt"), "").unwrap();
 
     let output = common::run_retree(&root, &[]);
     assert!(output.contains("1 directory, 1 file"));
@@ -497,7 +497,7 @@ golden
     ├── lib.rs
     └── main.rs
 
-2 directories, 4 files
+3 directories, 4 files
 ";
     assert_eq!(output, expected);
 }
