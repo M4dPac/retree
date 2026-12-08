@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-08
+
 ### Maintenance
 
 - Replace unmaintained chrono with jiff for timestamp rendering in text, JSON and XML output (RUSTSEC-2026-0543)
