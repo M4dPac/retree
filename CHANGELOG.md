@@ -7,10 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-# Maintenance
+### Maintenance
 
 - Replace unmaintained chrono with jiff for timestamp rendering in text, JSON and XML output (RUSTSEC-2026-0543)
 - Drop chrono, iana-time-zone and windows-\* from the dependency graph; update Cargo.lock and deny.toml
+
+### Fixed
+
+- Summary in text/JSON/XML/HTML now counts the traversal root for non-empty trees; empty trees still report 0 directories.
+
+### Maintenance
+
+- Removed unused dependencies: glob, quick-xml, rustc-hash.
+- cargo-deny: skip upstream windows-sys 0.61.x and windows-link 0.2.x duplicates that 0.x semver rules cannot collapse.
 
 ## [0.7.2] - 2026-07-19
 
