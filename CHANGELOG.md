@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Maintenance
+
+- Refresh Cargo.lock: serde 1.0.230 replaces yanked 1.0.229 (serde_derive and serde_core follow); jiff to 1.1.1
+
 ## [0.8.0] - 2026-12-08
 
 ### Maintenance
